@@ -47,10 +47,9 @@ jobs:
           cache: maven
       - name: Run servlet smoke test
         run: >
-          ./mvnw verify
-          --projects servlet --also-make
+          ./mvnw verify --projects servlet --also-make
           -Dtest.container=${{ matrix.container }}
-          ${{ matrix.spring && format('-Dtest.spring={0}', matrix.spring) || '' }}
+          -Dtest.spring=${{ matrix.spring }}
           -Dtest.enable-workarounds=${{ matrix.workarounds || false }}
           -Dtest.filter=session-attribute-mutex
           -Dtest.servers=2
